@@ -498,11 +498,13 @@
 
           <!-- ===================== VISITOR MAP ===================== -->
           <!--
-            静态访客地图 (MapMyVisitors — RevolverMaps/ClustrMaps 的替代,二者已停服).
+            静态访客地图 (Flag Counter — 2026.8 起替换 MapMyVisitors,
+            因为 MapMyVisitors 后端数据库报错 500,已连续多次确认无法恢复,
+            RevolverMaps/ClustrMaps 早前也已停服).
             使用步骤:
-              1. 打开 https://mapmyvisitors.com/  ->  注册(免费,几十秒)-> Create Widget
-              2. 选 "small image / thumbnail" 样式,自定义好尺寸颜色后 Get Code
-              3. 用你拿到的整段代码片段,替换掉下面这行占位 <script> (它带有你专属的 ID)
+              1. 打开 https://flagcounter.com/  ->  免费注册 -> "Get your free counter"
+              2. 按需自定义样式(颜色/列数/是否显示国旗等),生成 HTML 代码
+              3. 用你拿到的整段 <a><img></a> 代码,替换掉下面这个占位区块
             替换前不会显示真实数据,只是占位。
           -->
           <table
@@ -510,8 +512,7 @@
             <tbody>
               <tr>
                 <td style="padding:0px;text-align:center;">
-                  <script type="text/javascript" id="mapmyvisitors"
-                    src="//mapmyvisitors.com/map.js?d=I-LdD0QnWjcP6omFOwIGARETtyufZf0TZgn_-ika49A&cl=ffffff&w=a"></script>
+                  <a href="https://info.flagcounter.com/C6Gm"><img src="https://s05.flagcounter.com/map/C6Gm/size_m/txt_000000/border_000000/pageviews_1/viewers_0/flags_0/" alt="Flag Counter" border="0"></a>
                 </td>
               </tr>
             </tbody>
