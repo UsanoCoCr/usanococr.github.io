@@ -35,16 +35,14 @@
                     <a href="https://github.com/usanococr/" target="_blank">Github</a>
                   </p>
                   <p style="line-height:1.5;font-size:17px">
-                    I am a first-year Ph.D. student in Artificial Intelligence at the School of Intelligence Science
+                    I am a first-year Ph.D. student at the School of Intelligence Science
                     and Technology, <a href="https://english.pku.edu.cn/" target="_blank">Peking University</a>,
                     advised by Prof. <a href="https://libliu.info/" target="_blank">Libin Liu</a>. I received my B.S.
                     in Artificial Intelligence from Yuanpei College, Peking University, in 2026.
                     <br>
                     <br>
-                    My current research interest lies in <strong>mobile manipulation, multimodal learning, humanoid
-                      agent, and VLA/WAM/World
-                      Model</strong>, and I am also willing to explore additional domains within the field of artificial
-                    intelligence in the future.
+                    My current research interest lies in <strong>mobile manipulation, multimodal learning, and humanoid
+                      agent, and I am also willing to explore additional domains in the future.
                   </p>
                 </td>
                 <td style="padding:2.5%;width:20%;max-width:26%;">
@@ -102,6 +100,12 @@
               <tr>
                 <td>
                   <h2>Publications</h2>
+                  <div class="publication-filters" role="group" aria-label="Filter publications">
+                    <button type="button" class="publication-filter" data-filter="first" aria-pressed="true"
+                      aria-controls="publication-list">First-Author and Co-First-Author Publications</button>
+                    <button type="button" class="publication-filter" data-filter="all" aria-pressed="false"
+                      aria-controls="publication-list">All Publications</button>
+                  </div>
                 </td>
               </tr>
               <tr>
@@ -112,11 +116,12 @@
               </tr>
             </tbody>
           </table>
-          <table
+          <table id="publication-list"
             style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
             <tbody>
 
-              <tr>
+              <!-- Set data-first-author="true" for first-author or co-first-author papers. -->
+              <tr data-first-author="true">
                 <td style="padding:10px 20px;width:25%;vertical-align:top">
                   <div class="one">
                     <img src='images/socialrobot.png' width="120%" height="100%"
@@ -148,7 +153,7 @@
                 </td>
               </tr>
 
-              <tr>
+              <tr data-first-author="true">
                 <td style="padding:10px 20px;width:25%;vertical-align:top">
                   <div class="one">
                     <img src='images/opendance2.png' width="120%" height="100%"
@@ -186,7 +191,7 @@
                 </td>
               </tr>
 
-              <tr>
+              <tr data-first-author="true">
                 <td style="padding:10px 20px;width:25%;vertical-align:top">
                   <div class="one">
                     <img src='images/biovae.png' width="120%" height="100%"
@@ -215,7 +220,7 @@
                 </td>
               </tr>
 
-              <tr>
+              <tr data-first-author="false" hidden>
                 <td style="padding:10px 20px;width:25%;vertical-align:top">
                   <div class="one">
                     <img src='images/tmmamba.png' width="120%" height="100%"
@@ -242,25 +247,7 @@
                 </td>
               </tr>
 
-            </tbody>
-          </table>
-
-          <!-- ===================== PREPRINTS ===================== -->
-          <table width="100%" align="center" border="0" cellspacing="0" cellpadding="10"
-            style="padding-top: 20px; padding-bottom:0px;">
-            <tbody>
-              <tr>
-                <td style="padding-bottom: 0px">
-                  <h2>Preprints</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-
-              <tr>
+              <tr data-first-author="false" hidden>
                 <td style="padding:10px 20px;width:25%;vertical-align:top">
                   <div class="one">
                     <img src='images/mugen.png' width="120%" height="100%"
@@ -310,7 +297,7 @@
                   <img src="images/galbot.jpg" class="exp-logo" alt="Galbot">
                   <a href="https://galbot.com/" target="_blank">Galbot</a> &mdash; Intern Researcher
                 </td>
-                <td style="text-align:right;white-space:nowrap;">2026.8 &ndash; Present</td>
+                <td style="text-align:right;white-space:nowrap;">2026.7 &ndash; Present</td>
               </tr>
               <tr>
                 <td>
@@ -533,6 +520,21 @@
   </div>
 
   <script>
+    var publicationFilters = document.querySelectorAll('.publication-filter');
+    var publicationRows = document.querySelectorAll('#publication-list tbody > tr');
+
+    publicationFilters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var showAll = button.dataset.filter === 'all';
+        publicationRows.forEach(function (row) {
+          row.hidden = !showAll && row.dataset.firstAuthor !== 'true';
+        });
+        publicationFilters.forEach(function (filter) {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        });
+      });
+    });
+
     function openModal(imgSrc) {
       document.getElementById("imageModal").style.display = "block";
       document.getElementById("expandedImg").src = imgSrc;

@@ -196,6 +196,49 @@ span.highlight {
   text-decoration: none;
 }
 
+/* Publication filters */
+.publication-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.publication-filter {
+  padding: 9px 14px;
+  border: 1px solid #d8dfed;
+  border-radius: 6px;
+  background: #fff;
+  color: #526078;
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.publication-filter:hover {
+  background: #f1f5ff;
+  border-color: #0034b7;
+  color: #0034b7;
+}
+
+.publication-filter[aria-pressed="true"] {
+  background: #0034b7;
+  border-color: #0034b7;
+  color: #fff;
+}
+
+.publication-filter:focus-visible {
+  outline: 2px solid #0034b7;
+  outline-offset: 3px;
+}
+
+#publication-list tr[hidden] {
+  display: none;
+}
+
 /* Paper title / authors / publisher / links spacing */
 .paper-title {
   margin-bottom: 8px;
