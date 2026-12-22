@@ -121,6 +121,52 @@
             <tbody>
 
               <!-- Set data-first-author="true" for first-author or co-first-author papers. -->
+              <tr data-selected="true">
+                <td style="padding:10px 20px;width:25%;vertical-align:top">
+                  <div class="one">
+                    <img src='images/prossa.png' width="120%" height="100%"
+                      style="object-fit: contain; background-color:#ffffff;" class="zoomable"
+                      onclick="openModal(this.src)" alt="PROSSA teaser">
+                  </div>
+                </td>
+                <td style="padding:10px 20px;width:75%;vertical-align:top">
+                  <a class="default-color paper-title" href="https://github.com/UsanoCoCr/PROSSA" target="_blank">
+                    <strong>Probe, Rollout, and Distill: Proactive Sim-to-Real Skill Adaptation for Humanoid VLAs (PROSSA)</strong>
+                  </a>
+                  <span class="paper-links">
+                    <a target="_blank" href="https://raw.githubusercontent.com/UsanoCoCr/PROSSA/main/PROSSA.pdf">Paper</a>
+                  </span>
+                </td>
+              </tr>
+
+              <tr data-first-author="true">
+                <td style="padding:10px 20px;width:25%;vertical-align:top">
+                  <div class="one">
+                    <img src='images/nav4manip.png' width="120%" height="100%"
+                      style="object-fit: contain; background-color:#ffffff;" class="zoomable"
+                      onclick="openModal(this.src)" alt="Nav4Manip teaser">
+                  </div>
+                </td>
+                <td style="padding:10px 20px;width:75%;vertical-align:top">
+                  <a class="default-color paper-title" href="https://nav4manip-web.github.io/" target="_blank">
+                    <strong>Nav4Manip: From Navigation to Dexterous Mobile Manipulation through Co-Evolution</strong>
+                  </a>
+                  <span class="paper-authors">
+                    <a href="https://wangchek.github.io/" target="_blank" class="default-color">Yusen Feng</a><sup>*</sup>,
+                    <strong>Zixi Kang<sup>*</sup></strong>, Zhijun Yin<sup>*</sup>, Changxiao Liu, Tianhong Gao,
+                    Jiazhao Zhang, Jiahang Liu,
+                    <a href="https://libliu.info/" target="_blank" class="default-color">Libin Liu</a><sup>&#8224;</sup>,
+                    Zhizheng Zhang<sup>&#8224;</sup>, He Wang<sup>&#8224;</sup>
+                  </span>
+                  <p class="paper-publisher"><em>arXiv preprint,</em> 2026</p>
+                  <span class="paper-links">
+                    <a target="_blank" href="https://nav4manip-web.github.io/">Project page</a> /
+                    <a target="_blank" href="https://arxiv.org/abs/2611.34655">Paper</a> /
+                    <a target="_blank" href="https://github.com/Nav4Manip-web/nav4manip-repo">Code</a>
+                  </span>
+                </td>
+              </tr>
+
               <tr data-first-author="true">
                 <td style="padding:10px 20px;width:25%;vertical-align:top">
                   <div class="one">
@@ -148,7 +194,8 @@
                   </p>
                   <span class="paper-links">
                     <a target="_blank" href="https://proactrobot.github.io/">Project page</a> /
-                    <a target="_blank" href="https://arxiv.org/abs/2602.14048">Paper</a>
+                    <a target="_blank" href="https://arxiv.org/abs/2602.14048">Paper</a> /
+                    <a target="_blank" href="https://github.com/ProActRobot/ProAct-Official">Code</a>
                   </span>
                 </td>
               </tr>
@@ -431,11 +478,11 @@
                     <p>
                       In my spare time I enjoy sports &mdash; mainly soccer and table tennis &mdash; as well as
                       listening to music, singing, hiking, and traveling to explore new places. I have visited
-                      <strong>119 cities across 12 countries</strong> so far:
+                      <strong>121 cities across 13 countries</strong> so far:
                     </p>
                     <ul class="travel">
                       <li><strong>Asia:</strong> China (24/34 provinces), Singapore, Malaysia (Kuala Lumpur, Melaka),
-                        Cambodia (Phnom Penh, Siem Reap), Nepal (Kathmandu, Pokhara)</li>
+                        Cambodia (Phnom Penh, Siem Reap), Nepal (Kathmandu, Pokhara), Vietnam (Hanoi, Ninh Binh)</li>
                       <li><strong>Europe:</strong> France (Paris, Cannes), Monaco, Italy (Rome, Florence, Venice, Milan,
                         Naples), Vatican City, Russia (Moscow, Saint Petersburg, Vladivostok)</li>
                       <li><strong>North America:</strong> United States (New York, Washington D.C., Chicago, Boston,
@@ -507,7 +554,7 @@
       button.addEventListener('click', function () {
         var showAll = button.dataset.filter === 'all';
         publicationRows.forEach(function (row) {
-          row.hidden = !showAll && row.dataset.firstAuthor !== 'true';
+          row.hidden = !showAll && row.dataset.firstAuthor !== 'true' && row.dataset.selected !== 'true';
         });
         publicationFilters.forEach(function (filter) {
           filter.setAttribute('aria-pressed', String(filter === button));
